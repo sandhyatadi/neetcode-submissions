@@ -1,0 +1,12 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        map = {']': '[', '}': '{', ')': '('}
+        stack = []
+        for c in s:
+            if c in map:
+                if not stack or stack.pop() != map.get(c):
+                    return False
+            else:
+                stack.append(c)
+        return not stack
+        
